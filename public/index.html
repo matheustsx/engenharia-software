@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empréstimos do Laboratório</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">LABORATÓRIO</span>
+      <h1>Controle de empréstimos</h1>
+    </div>
+    <button class="secondary" id="refresh">Atualizar</button>
+  </header>
+
+  <main class="container">
+    <section class="stats" id="stats"></section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">NOVA OPERAÇÃO</span>
+            <h2>Registrar empréstimo</h2>
+          </div>
+        </div>
+
+        <form id="loan-form">
+          <label>
+            Aluno
+            <select id="loan-student" required></select>
+          </label>
+
+          <label>
+            Equipamento
+            <select id="loan-equipment" required></select>
+          </label>
+
+          <label>
+            Devolução prevista
+            <input type="date" id="loan-due" required>
+          </label>
+
+          <button type="submit">Registrar empréstimo</button>
+        </form>
+        <p class="feedback" id="loan-feedback"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">CADASTRO</span>
+            <h2>Novo aluno</h2>
+          </div>
+        </div>
+
+        <form id="student-form">
+          <label>
+            Nome
+            <input id="student-name" required placeholder="Ex.: João Silva">
+          </label>
+
+          <label>
+            Matrícula
+            <input id="student-registration" required placeholder="Ex.: 20260004">
+          </label>
+
+          <button type="submit">Cadastrar aluno</button>
+        </form>
+        <p class="feedback" id="student-feedback"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">CADASTRO</span>
+            <h2>Novo equipamento</h2>
+          </div>
+        </div>
+
+        <form id="equipment-form">
+          <label>
+            Nome
+            <input id="equipment-name" required placeholder="Ex.: Multímetro">
+          </label>
+
+          <label>
+            Patrimônio
+            <input id="equipment-registration" required placeholder="Ex.: MULT-001">
+          </label>
+
+          <button type="submit">Cadastrar equipamento</button>
+        </form>
+        <p class="feedback" id="equipment-feedback"></p>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">INVENTÁRIO</span>
+          <h2>Equipamentos</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipamento</th>
+              <th>Situação</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="equipment-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">ACOMPANHAMENTO</span>
+          <h2>Empréstimos ativos</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipamento</th>
+              <th>Aluno</th>
+              <th>Empréstimo</th>
+              <th>Devolução</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="active-loans"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card danger-card">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">RELATÓRIO</span>
+          <h2>Atrasos</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipamento</th>
+              <th>Aluno</th>
+              <th>Previsto</th>
+              <th>Atraso</th>
+            </tr>
+          </thead>
+          <tbody id="late-loans"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
